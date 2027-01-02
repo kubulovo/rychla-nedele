@@ -25,12 +25,24 @@
                 text-align:center; font:17px/1.45 system-ui, -apple-system, sans-serif; overflow-wrap:anywhere; }
     #okno button { font:inherit; margin:6px; padding:10px 18px; border-radius:8px; border:1px solid #1f2d52; background:#fff; color:#1f2d52; }
     #okno #hlavni { background:#1f2d52; color:#fff; }
+    /* "Načítám…" přes celé okno, dokud se aplikace neozve */
+    #nacitani { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+                background:#f5f2df; color:#1f2d52; font:17px/1.45 system-ui, -apple-system, sans-serif; }
+    #nacitani[hidden] { display:none; }
+    .kolecko { width:44px; height:44px; border-radius:50%; border:5px solid #ded4b8; border-top-color:#1f2d52;
+               animation:tocit .9s linear infinite; }
+    @keyframes tocit { to { transform:rotate(360deg); } }
   </style>
 </head>
 <body>
   <!-- Adresa vaší aplikace (končí na /exec) -->
   <iframe src="https://script.google.com/macros/s/AKfycbzQU5VJnVwXtqpH55eejP4qRAdFxM_fksiL-Jvp3M_Po_Bo-SceepBKXfFr1pREv0bXqA/exec"
           title="Rychlá neděle"></iframe>
+
+  <div id="nacitani" role="status">
+    <div class="kolecko"></div>
+    <div id="nacitaniText">Načítám… / Loading…</div>
+  </div>
 
   <div id="okno" hidden>
     <div>
@@ -70,9 +82,21 @@ function ukazOkno(text, cesky) {
 
 document.getElementById('zavrit').onclick = function () { okno.hidden = true; };
 
-// Žádost o sdílení z aplikace. Zprávy odjinud než od Googlu se ignorují.
+// ---------- NAČÍTÁNÍ ----------
+var nacitani = document.getElementById('nacitani');
+document.getElementById('nacitaniText').textContent =
+  /^(cs|sk)/i.test(navigator.language) ? 'Načítám…' : 'Loading…';
+
+function hotovo() { nacitani.hidden = true; }
+
+// Pojistky, kdyby se aplikace neozvala: 4 vteřiny po načtení rámu, nejpozději za 12 vteřin
+document.querySelector('iframe').addEventListener('load', function () { setTimeout(hotovo, 4000); });
+setTimeout(hotovo, 12000);
+
+// Zprávy z aplikace: "načteno" a žádost o sdílení. Zprávy odjinud než od Googlu se ignorují.
 window.addEventListener('message', function (udalost) {
   if (!/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(udalost.origin)) return;
+  if (udalost.data === 'rychla-hotovo') { hotovo(); return; }
   if (!udalost.data || udalost.data.typ !== 'rychla-sdilet') return;
   udalost.source.postMessage('rychla-sdilim', udalost.origin);
 
