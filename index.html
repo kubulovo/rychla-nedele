@@ -25,22 +25,12 @@
                 text-align:center; font:17px/1.45 system-ui, -apple-system, sans-serif; overflow-wrap:anywhere; }
     #okno button { font:inherit; margin:6px; padding:10px 18px; border-radius:8px; border:1px solid #1f2d52; background:#fff; color:#1f2d52; }
     #okno #hlavni { background:#1f2d52; color:#fff; }
-    /* Běžící chrt přes celé okno, dokud se aplikace nenačte */
-    #nacitani { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-                background:#f5f2df; color:#1f2d52; font:17px/1.45 system-ui, -apple-system, sans-serif; }
-    #nacitani[hidden] { display:none; }
-    .chrt { width:240px; max-width:75%; }
   </style>
 </head>
 <body>
   <!-- Adresa vaší aplikace (končí na /exec) -->
   <iframe src="https://script.google.com/macros/s/AKfycbzQU5VJnVwXtqpH55eejP4qRAdFxM_fksiL-Jvp3M_Po_Bo-SceepBKXfFr1pREv0bXqA/exec"
           title="Rychlá neděle"></iframe>
-
-  <div id="nacitani" role="status">
-    <svg class="chrt" viewBox="0 0 200 112" aria-hidden="true"><path d="M124 62 L144 76 L160 88 L170 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" opacity=".55"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M124 62 L144 76 L160 88 L170 90;M124 64 L124 82 L120 96 L126 100;M124 62 L122 80 L108 88 L100 92;M124 60 L146 72 L154 88 L160 96;M124 62 L144 76 L160 88 L170 90"/></path><path d="M64 54 L52 72 L34 82 L22 88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" opacity=".55"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M64 54 L52 72 L34 82 L22 88;M64 54 L68 72 L48 82 L42 90;M70 56 L100 68 L104 84 L118 86;M66 56 L70 78 L54 92 L60 100;M64 54 L52 72 L34 82 L22 88"/></path><path d="M50 48 C34 46 22 50 6 46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M50 48 C34 46 22 50 6 46;M49 46 C34 40 22 44 8 36;M55 50 C42 56 36 72 24 80;M52 50 C36 54 24 62 10 60;M50 48 C34 46 22 50 6 46"/></path><path d="M48 48 C62 40 88 44 112 44 C126 42 134 24 150 22 C158 20 164 25 170 29 L188 36 C189 39 186 41 182 40 L162 38 C152 40 150 58 134 66 C124 74 108 70 98 60 C86 54 72 58 60 62 C48 64 40 54 48 48 Z" fill="currentColor"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M48 48 C62 40 88 44 112 44 C126 42 134 24 150 22 C158 20 164 25 170 29 L188 36 C189 39 186 41 182 40 L162 38 C152 40 150 58 134 66 C124 74 108 70 98 60 C86 54 72 58 60 62 C48 64 40 54 48 48 Z;M48 46 C60 36 86 44 112 46 C128 44 136 28 152 27 C160 25 166 30 171 34 L188 43 C189 46 186 48 182 47 L163 44 C153 45 150 62 134 69 C122 76 107 71 97 61 C86 53 72 56 60 60 C48 62 40 53 48 46 Z;M54 50 C62 28 92 30 112 44 C126 44 134 28 150 26 C158 24 164 29 170 33 L188 41 C189 44 186 46 182 45 L162 42 C152 44 148 61 134 68 C122 76 108 70 100 58 C92 48 80 50 70 60 C58 70 48 60 54 50 Z;M50 50 C62 38 88 40 112 42 C126 40 134 22 150 20 C158 18 164 23 170 27 L188 34 C189 37 186 39 182 38 L162 36 C152 38 150 56 134 64 C124 72 108 68 98 58 C86 52 74 56 64 62 C52 68 42 58 50 50 Z;M48 48 C62 40 88 44 112 44 C126 42 134 24 150 22 C158 20 164 25 170 29 L188 36 C189 39 186 41 182 40 L162 38 C152 40 150 58 134 66 C124 74 108 70 98 60 C86 54 72 58 60 62 C48 64 40 54 48 48 Z"/></path><g><path d="M148 27 C140 24 132 30 126 36 C138 36 146 34 154 29 Z" fill="currentColor"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M148 27 C140 24 132 30 126 36 C138 36 146 34 154 29 Z;M150 32 C141 28 133 32 127 37 C139 40 148 38 156 34 Z;M148 31 C140 28 132 33 126 40 C138 40 146 38 154 33 Z;M148 25 C140 22 132 27 126 32 C138 34 146 32 154 27 Z;M148 27 C140 24 132 30 126 36 C138 36 146 34 154 29 Z"/></path></g><path d="M58 52 L42 66 L22 72 L8 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M58 52 L42 66 L22 72 L8 76;M58 50 L54 72 L34 76 L24 82;M64 54 L92 72 L90 90 L106 94;M60 54 L56 76 L40 92 L44 100;M58 52 L42 66 L22 72 L8 76"/></path><path d="M130 60 L152 70 L172 78 L182 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"><animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="M130 60 L152 70 L172 78 L182 80;M130 62 L140 80 L146 98 L154 100;M128 62 L112 76 L96 78 L90 84;M130 58 L150 62 L162 74 L166 84;M130 60 L152 70 L172 78 L182 80"/></path><path d="M20 106 H70 M100 106 H128 M152 106 H190" stroke="#c99a3a" stroke-width="3" stroke-linecap="round" stroke-dasharray="18 14" fill="none"><animate attributeName="stroke-dashoffset" dur="0.3s" repeatCount="indefinite" values="0;32"/></path></svg>
-    <div id="nacitaniText">Načítám… / Loading…</div>
-  </div>
 
   <div id="okno" hidden>
     <div>
@@ -80,23 +70,9 @@ function ukazOkno(text, cesky) {
 
 document.getElementById('zavrit').onclick = function () { okno.hidden = true; };
 
-// ---------- NAČÍTÁNÍ ----------
-var nacitani = document.getElementById('nacitani');
-document.getElementById('nacitaniText').textContent =
-  /^(cs|sk)/i.test(navigator.language) ? 'Načítám…' : 'Loading…';
-
-// Kdo má v telefonu vypnuté animace, uvidí chrta stát
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  nacitani.querySelector('svg').pauseAnimations();
-}
-
-// Pojistka: kdyby se aplikace neozvala, chrt po 12 vteřinách stejně zmizí
-setTimeout(function () { nacitani.hidden = true; }, 12000);
-
-// Zprávy z aplikace: "načteno" a žádost o sdílení. Zprávy odjinud než od Googlu se ignorují.
+// Žádost o sdílení z aplikace. Zprávy odjinud než od Googlu se ignorují.
 window.addEventListener('message', function (udalost) {
   if (!/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(udalost.origin)) return;
-  if (udalost.data === 'rychla-hotovo') { nacitani.hidden = true; return; }
   if (!udalost.data || udalost.data.typ !== 'rychla-sdilet') return;
   udalost.source.postMessage('rychla-sdilim', udalost.origin);
 
